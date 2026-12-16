@@ -1,0 +1,45 @@
+[Unit]
+Description=Дрел Видео (Telegram)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=6
+
+[Service]
+Type=simple
+User=drel-video
+Group=drel-video
+WorkingDirectory=/opt/drel-video
+Environment=DB_PATH=/var/lib/drel-video/drel-video.sqlite3
+EnvironmentFile=/etc/drel-video/bot.env
+Environment=PATH=/opt/drel-video:/opt/drel-video/node/bin:/usr/bin:/bin
+ExecStart=/opt/drel-video/drel-video serve
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=180
+KillMode=mixed
+StateDirectory=drel-video
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryHigh=950M
+MemoryMax=1250M
+TasksMax=120
+LimitNOFILE=2048
+CPUQuota=90%
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

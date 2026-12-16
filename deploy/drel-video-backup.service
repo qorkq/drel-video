@@ -1,0 +1,15 @@
+[Unit]
+Description=Резервная копия базы Дрел Видео
+
+[Service]
+Type=oneshot
+User=drel-video
+Group=drel-video
+ExecStart=/usr/bin/python3 /opt/drel-video/backup.py
+WorkingDirectory=/var/lib/drel-video
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/drel-video
